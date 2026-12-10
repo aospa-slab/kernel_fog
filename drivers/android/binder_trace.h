@@ -395,11 +395,15 @@ TRACE_EVENT(binder_command,
 	TP_fast_assign(
 		__entry->cmd = cmd;
 	),
-	TP_printk("cmd=0x%x %s",
+    #ifdef CONFIG_FTRACE
+	   TP_printk("cmd=0x%x %s",
 		  __entry->cmd,
 		  _IOC_NR(__entry->cmd) < ARRAY_SIZE(binder_command_strings) ?
 			  binder_command_strings[_IOC_NR(__entry->cmd)] :
 			  "unknown")
+    #else
+        TP_printk("cmd=0x%x %s", __entry->cmd, "unknown")
+    #endif
 );
 
 TRACE_EVENT(binder_return,
@@ -411,11 +415,15 @@ TRACE_EVENT(binder_return,
 	TP_fast_assign(
 		__entry->cmd = cmd;
 	),
-	TP_printk("cmd=0x%x %s",
+    #ifdef CONFIG_FTRACE
+	  TP_printk("cmd=0x%x %s",
 		  __entry->cmd,
 		  _IOC_NR(__entry->cmd) < ARRAY_SIZE(binder_return_strings) ?
 			  binder_return_strings[_IOC_NR(__entry->cmd)] :
 			  "unknown")
+    #else
+      TP_printk("cmd=0x%x %s", __entry->cmd, "unknown")
+    #endif
 );
 
 #endif /* _BINDER_TRACE_H */
